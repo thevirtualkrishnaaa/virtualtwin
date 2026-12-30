@@ -1,0 +1,25 @@
+{
+  "name": "krishnaworks",
+  "main": "src/index.js",
+  "compatibility_date": "2026-12-01",
+  // contactkrishnaworks.com is connected with a route in the Cloudflare dashboard.
+  "workers_dev": true,
+  "preview_urls": false,
+  "assets": {
+    "directory": "./public",
+    "binding": "ASSETS",
+    "run_worker_first": ["/api/*"],
+    "not_found_handling": "404-page"
+  },
+  "vars": {
+    "GEMINI_MODEL": "gemini-3.5-flash-lite",
+    "FORM_SENDER": "website@contactkrishnaworks.com"
+  },
+  // Needs Email Routing switched on for the domain.
+  "send_email": [{ "name": "EMAIL", "destination_address": "contactkrishnaworks@gmail.com" }],
+  "ratelimits": [
+    { "name": "CHAT_LIMIT", "namespace_id": "1001", "simple": { "limit": 8, "period": 60 } },
+    { "name": "CONTACT_LIMIT", "namespace_id": "1002", "simple": { "limit": 2, "period": 60 } }
+  ]
+  // GEMINI_API_KEY is a secret, set in the Cloudflare dashboard and never in this file.
+}

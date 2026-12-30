@@ -1,15 +1,6 @@
-# OS files
-.DS_Store
-Thumbs.db
-
-# Editor files
-.vscode/
-.idea/
-
-# Temp files
-*.log
-*.tmp
-
-# Node / secrets
 node_modules/
+worker/public/
+.wrangler/
+.dev.vars
 .env
+.DS_Store
